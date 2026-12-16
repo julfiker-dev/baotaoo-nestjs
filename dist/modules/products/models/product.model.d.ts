@@ -1,0 +1,34 @@
+import { Model } from 'sequelize-typescript';
+import { Brand } from "../../brands/models/brand.model";
+import { Category } from "../../categories/models/category.model";
+import { User } from "../../users/models/user.model";
+import { SectionStatus, StockStatus } from '../product.constants';
+import { ProductImage } from './product-image.model';
+import { ProductVariant } from './product-variant.model';
+import { ProductVariation } from './product-variation.model';
+export declare class Product extends Model {
+    id: number;
+    name: string;
+    slug: string;
+    short_description: string | null;
+    description: string | null;
+    categories?: Category[];
+    related_products?: Product[];
+    brand_id: number | null;
+    brand?: Brand;
+    purchase_price: number;
+    selling_price: number;
+    offer_price: number | null;
+    offer: number | null;
+    stock: number;
+    stock_status: StockStatus;
+    is_active: boolean;
+    section_status: SectionStatus;
+    created_by: number | null;
+    creator?: User;
+    images?: ProductImage[];
+    variations?: ProductVariation[];
+    variants?: ProductVariant[];
+    created_at: Date;
+    updated_at: Date;
+}

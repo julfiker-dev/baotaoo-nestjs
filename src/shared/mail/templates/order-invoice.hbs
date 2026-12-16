@@ -1,0 +1,81 @@
+<html>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Invoice #{{order_no}}</title>
+  </head>
+  <body style="margin:0; padding:0; background-color:#f4f5f7; font-family: 'Segoe UI', Arial, sans-serif; color:#111111;">
+    <table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background-color:#f4f5f7; padding: 32px 0;'>
+      <tr>
+        <td align='center'>
+          <table role='presentation' width='680' cellpadding='0' cellspacing='0' style='background:#ffffff; padding: 36px;'>
+
+            <!-- Logo + Invoice -->
+            <tr>
+              <td valign='top' style='padding-bottom:18px; border-bottom:1px solid #e5e5e5;'>
+                <img src='{{logo}}' alt='Baotaoo' height='52' style='display:block; height:52px; width:auto;' />
+              </td>
+              <td valign='top' align='right' style='padding-bottom:18px; border-bottom:1px solid #e5e5e5;'>
+                <div style='font-size:40px; line-height:1; font-weight:800;'>Invoice</div>
+                <div style='margin-top:6px; font-size:13px; font-weight:600;'>#{{order_no}}</div>
+                <div style='margin-top:4px; font-size:13px; font-weight:600;'>{{date}}</div>
+              </td>
+            </tr>
+
+            <!-- From + Bill To -->
+            <tr>
+              <td valign='top' width='50%' style='padding:22px 20px 26px 0; font-size:13px; line-height:1.65;'>
+                <div style='font-size:15px; font-weight:700; margin-bottom:6px;'>From</div>
+                <div style='font-size:15px; font-weight:700;'>Baotaoo</div>
+                <div>{{company.address}}</div>
+                <div>{{company.phone}}</div>
+                <div>{{company.email}}</div>
+              </td>
+              <td valign='top' width='50%' style='padding:22px 0 26px 20px; font-size:13px; line-height:1.65;'>
+                <div style='font-size:15px; font-weight:700; margin-bottom:6px;'>Bill To</div>
+                <div style='font-size:15px; font-weight:700;'>{{name}}</div>
+                <div>{{phone}}</div>
+                <div>{{email}}</div>
+                <div>{{address}}</div>
+              </td>
+            </tr>
+
+            <!-- Items -->
+            <tr>
+              <td colspan='2'>
+                <table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='border-collapse:collapse; font-size:13px;'>
+                  <tr style='background-color:#000000; color:#ffffff; font-size:14px;'>
+                    <th align='left' style='padding:10px 16px; font-weight:600;'>Item Description</th>
+                    <th align='center' style='padding:10px 16px; font-weight:600;'>Qty</th>
+                    <th align='right' style='padding:10px 16px; font-weight:600;'>Price</th>
+                    <th align='right' style='padding:10px 16px; font-weight:600;'>Total</th>
+                  </tr>
+                  {{#each items}}
+                  <tr>
+                    <td valign='top' style='padding:14px 16px; border-bottom:1px solid #e5e5e5;'>
+                      <div style='font-weight:600;'>{{name}}</div>
+                      {{#if options}}<div style='font-size:12px; color:#6b6b6b; margin-top:2px;'>{{options}}</div>{{/if}}
+                    </td>
+                    <td valign='top' align='center' style='padding:14px 16px; border-bottom:1px solid #e5e5e5;'>{{quantity}}</td>
+                    <td valign='top' align='right' style='padding:14px 16px; border-bottom:1px solid #e5e5e5;'>{{price}}</td>
+                    <td valign='top' align='right' style='padding:14px 16px; border-bottom:1px solid #e5e5e5;'>{{total}}</td>
+                  </tr>
+                  {{/each}}
+                  <tr style='font-weight:600;'>
+                    <td colspan='3' align='right' style='padding:14px 16px;'>Delivery Fee</td>
+                    <td align='right' style='padding:14px 16px;'>{{delivery_charge}}</td>
+                  </tr>
+                  <tr style='background-color:#eeeeee; font-weight:700; font-size:17px;'>
+                    <td colspan='3' align='right' style='padding:14px 16px;'>Total Amount</td>
+                    <td align='right' style='padding:14px 16px;'>{{total}}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
