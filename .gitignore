@@ -1,0 +1,46 @@
+# dependencies
+/node_modules
+
+# build
+# NOTE: /dist is NOT ignored on purpose — app.cjs (cPanel entry) runs ./dist/main.js,
+# so the built files are committed and deployed. Ignore it only if the server builds itself.
+*.tsbuildinfo
+
+# env files (secrets: DB password, JWT secret, mail password)
+.env
+.env.*
+!.env.example
+
+# user uploads (files from the admin panel live on the server, not in git)
+/uploads/*
+!/uploads/.gitkeep
+
+# logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# tests
+/coverage
+/.nyc_output
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+.vercel
+.temp
+.tmp

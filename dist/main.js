@@ -21,6 +21,7 @@ async function bootstrap() {
         crossOriginResourcePolicy: { policy: 'cross-origin' },
     }));
     app.enableCors();
+    app.useBodyParser('json', { limit: '2mb' });
     app.useGlobalPipes(globalValidationPipe);
     app.useStaticAssets(UPLOADS_ROOT, { prefix: UPLOADS_PREFIX });
     app.enableShutdownHooks();

@@ -19,6 +19,7 @@ import { CommonModule } from '@/modules/common/common.module';
 import { DashboardModule } from '@/modules/dashboard/dashboard.module';
 import { FlashSaleModule } from '@/modules/flash-sale/flash-sale.module';
 import { InventoryModule } from '@/modules/inventory/inventory.module';
+import { LandingPagesModule } from '@/modules/landing-pages/landing-pages.module';
 import { NewsletterModule } from '@/modules/newsletter/newsletter.module';
 import { ProductsModule } from '@/modules/products/products.module';
 import { PromotionBannersModule } from '@/modules/promotion-banners/promotion-banners.module';
@@ -68,6 +69,7 @@ import { AppController } from './app.controller';
     SettingsModule,
     CommonModule,
     DashboardModule,
+    LandingPagesModule,
   ],
   controllers: [AppController],
   providers: [

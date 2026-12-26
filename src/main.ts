@@ -34,6 +34,8 @@ async function bootstrap() {
   );
   
   app.enableCors();
+  // landing page designs are sent as JSON (photos are uploaded separately)
+  app.useBodyParser('json', { limit: '2mb' });
   app.useGlobalPipes(globalValidationPipe);
   app.useStaticAssets(UPLOADS_ROOT, { prefix: UPLOADS_PREFIX });
   app.enableShutdownHooks();

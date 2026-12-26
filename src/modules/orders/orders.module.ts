@@ -30,5 +30,7 @@ import { OrdersService } from './orders.service';
   ],
   controllers: [OrdersController],
   providers: [OrdersService],
+  // landing pages place guest orders through the same flow
+  exports: [OrdersService],
 })
 export class OrdersModule {}

@@ -25,6 +25,7 @@ import { CommonModule } from "./modules/common/common.module.js";
 import { DashboardModule } from "./modules/dashboard/dashboard.module.js";
 import { FlashSaleModule } from "./modules/flash-sale/flash-sale.module.js";
 import { InventoryModule } from "./modules/inventory/inventory.module.js";
+import { LandingPagesModule } from "./modules/landing-pages/landing-pages.module.js";
 import { NewsletterModule } from "./modules/newsletter/newsletter.module.js";
 import { ProductsModule } from "./modules/products/products.module.js";
 import { PromotionBannersModule } from "./modules/promotion-banners/promotion-banners.module.js";
@@ -75,6 +76,7 @@ AppModule = __decorate([
             SettingsModule,
             CommonModule,
             DashboardModule,
+            LandingPagesModule,
         ],
         controllers: [AppController],
         providers: [

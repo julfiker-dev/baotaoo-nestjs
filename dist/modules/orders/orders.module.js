@@ -38,6 +38,7 @@ OrdersModule = __decorate([
         ],
         controllers: [OrdersController],
         providers: [OrdersService],
+        exports: [OrdersService],
     })
 ], OrdersModule);
 export { OrdersModule };
