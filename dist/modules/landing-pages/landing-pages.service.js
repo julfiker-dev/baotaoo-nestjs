@@ -124,6 +124,14 @@ let LandingPagesService = class LandingPagesService {
         const { url } = await this.storageService.upload(LANDING_UPLOAD_FOLDER, image);
         return { message: 'Image uploaded successfully', data: { url } };
     }
+    async findPublicLinks() {
+        const rows = await this.pageModel.findAll({
+            where: { status: LandingPageStatus.PUBLISHED },
+            attributes: ['slug', 'updated_at'],
+            order: [['updated_at', 'DESC']],
+        });
+        return { message: 'Landing page links fetched successfully', data: rows };
+    }
     async findPublic(slug) {
         const page = await this.pageModel.findOne({
             where: { slug, status: LandingPageStatus.PUBLISHED },

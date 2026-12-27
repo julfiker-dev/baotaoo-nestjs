@@ -144,6 +144,16 @@ export class LandingPagesService {
 
   // ───────────── storefront ─────────────
 
+  /** Every published page's link and last change (for the storefront sitemap). */
+  async findPublicLinks() {
+    const rows = await this.pageModel.findAll({
+      where: { status: LandingPageStatus.PUBLISHED },
+      attributes: ['slug', 'updated_at'],
+      order: [['updated_at', 'DESC']],
+    });
+    return { message: 'Landing page links fetched successfully', data: rows };
+  }
+
   /** A published page by slug, with the delivery charges the order form shows. */
   async findPublic(slug: string) {
     const page = await this.pageModel.findOne({

@@ -47,6 +47,9 @@ let LandingPagesController = class LandingPagesController {
     remove(id) {
         return this.landingPagesService.remove(id);
     }
+    findPublicLinks() {
+        return this.landingPagesService.findPublicLinks();
+    }
     findPublic(slug) {
         return this.landingPagesService.findPublic(slug);
     }
@@ -116,6 +119,13 @@ __decorate([
     __metadata("design:paramtypes", [Number]),
     __metadata("design:returntype", void 0)
 ], LandingPagesController.prototype, "remove", null);
+__decorate([
+    Public(),
+    Get('public'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], LandingPagesController.prototype, "findPublicLinks", null);
 __decorate([
     Public(),
     Get('public/:slug'),

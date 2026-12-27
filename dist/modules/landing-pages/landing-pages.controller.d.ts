@@ -45,6 +45,10 @@ export declare class LandingPagesController {
         message: string;
         data: null;
     }>;
+    findPublicLinks(): Promise<{
+        message: string;
+        data: import("./models/landing-page.model").LandingPage[];
+    }>;
     findPublic(slug: string): Promise<{
         message: string;
         data: any;

@@ -54,6 +54,10 @@ export declare class LandingPagesService {
             url: string;
         };
     }>;
+    findPublicLinks(): Promise<{
+        message: string;
+        data: LandingPage[];
+    }>;
     findPublic(slug: string): Promise<{
         message: string;
         data: any;

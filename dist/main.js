@@ -5,7 +5,7 @@ import helmet from 'helmet';
 import { AppModule } from "./app.module.js";
 import { globalValidationPipe } from "./common/pipes/validation.pipe.js";
 import { appConfig } from "./config/configuration.js";
-import { UPLOADS_PREFIX, UPLOADS_ROOT, } from "./shared/storage/storage.service.js";
+import { UPLOADS_PREFIX, UPLOADS_ROOT } from "./shared/storage/storage.service.js";
 process.on('unhandledRejection', (reason) => {
     const error = reason instanceof Error ? reason : new Error(String(reason));
     Logger.error(`Unhandled rejection: ${error.message}`, error.stack, 'Process');

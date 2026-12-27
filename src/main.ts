@@ -7,10 +7,7 @@ import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { globalValidationPipe } from '@/common/pipes/validation.pipe';
 import { appConfig } from '@/config/configuration';
-import {
-  UPLOADS_PREFIX,
-  UPLOADS_ROOT,
-} from '@/shared/storage/storage.service';
+import { UPLOADS_PREFIX, UPLOADS_ROOT } from '@/shared/storage/storage.service';
 
 // An error nobody caught is logged, the server keeps running (Node would stop the process).
 process.on('unhandledRejection', (reason) => {
@@ -28,11 +25,12 @@ async function bootstrap() {
   // Swagger UI loads inline scripts/styles, so CSP is relaxed outside production.
   app.use(
     helmet({
-      contentSecurityPolicy: process.env.NODE_ENV === 'production' ? undefined : false,
+      contentSecurityPolicy:
+        process.env.NODE_ENV === 'production' ? undefined : false,
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     }),
   );
-  
+
   app.enableCors();
   // landing page designs are sent as JSON (photos are uploaded separately)
   app.useBodyParser('json', { limit: '2mb' });

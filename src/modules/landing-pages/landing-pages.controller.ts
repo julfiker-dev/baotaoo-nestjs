@@ -83,6 +83,13 @@ export class LandingPagesController {
 
   // ───────────── storefront ─────────────
 
+  /** Published pages: slug + updated_at only (used by the sitemap) */
+  @Public()
+  @Get('public')
+  findPublicLinks() {
+    return this.landingPagesService.findPublicLinks();
+  }
+
   @Public()
   @Get('public/:slug')
   findPublic(@Param('slug') slug: string) {
